@@ -51,10 +51,11 @@
             Complete your Diaspora Registration below to unlock the full Kano State Diaspora Portal, check your verification status, and access your official Diaspora ID Card.
           </p>
 
-          <!-- Already Registered? Quick Unlock -->
-          <form id="unlockForm" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; max-width:520px; margin:0 auto;">
-            <input class="clay-input" type="text" id="unlockRegInput" placeholder="Already registered? Enter KANO-DIASPORA-000001" style="flex:1; min-width:220px;" required />
-            <button type="submit" class="clay-btn clay-btn-gold">Unlock Portal</button>
+          <!-- Already Registered? Login with Name & Password -->
+          <form id="unlockForm" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; max-width:620px; margin:0 auto;">
+            <input class="clay-input" type="text" id="unlockNameInput" placeholder="Full Name" style="flex:1; min-width:180px;" required />
+            <input class="clay-input" type="password" id="unlockPassInput" placeholder="Password" style="flex:1; min-width:160px;" required />
+            <button type="submit" class="clay-btn clay-btn-gold">Login &amp; Unlock Portal</button>
           </form>
           <div id="unlockError" style="display:none; color:var(--danger); font-size:0.88rem; margin-top:8px; font-weight:600;"></div>
         </div>
@@ -101,6 +102,10 @@
               <div class="form-group">
                 <label for="nigeria_guarantor_2">Second Guarantor in Nigeria *</label>
                 <input class="clay-input" type="text" id="nigeria_guarantor_2" name="nigeria_guarantor_2" placeholder="Full Name &amp; Phone Number" required />
+              </div>
+              <div class="form-group">
+                <label for="password">Create Password * (min 6 characters)</label>
+                <input class="clay-input" type="password" id="password" name="password" minlength="6" placeholder="Create a password to log in later" required />
               </div>
             </div>
 

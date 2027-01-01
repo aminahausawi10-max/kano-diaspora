@@ -33,6 +33,12 @@ if (empty($_POST['consent']) || $_POST['consent'] !== '1') {
     jsonResponse(['success' => false, 'message' => 'You must accept the Data Privacy and Consent agreement.'], 422);
 }
 
+$password = (string)($_POST['password'] ?? '');
+if (strlen($password) < 6) {
+    jsonResponse(['success' => false, 'message' => 'Password must be at least 6 characters.'], 422);
+}
+$passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
 ensureDirectories();
 
 // Handle Photo Upload (required)
@@ -105,11 +111,11 @@ try {
         INSERT INTO members (
             reg_number, full_name, host_address, nigeria_address,
             host_guarantor_1, host_guarantor_2, nigeria_guarantor_1, nigeria_guarantor_2,
-            nigerian_phone, foreign_phone, photo_path, video_path, consent_accepted, status
+            nigerian_phone, foreign_phone, photo_path, video_path, password_hash, consent_accepted, status
         ) VALUES (
             'TEMP', :full_name, :host_address, :nigeria_address,
             :host_guarantor_1, :host_guarantor_2, :nigeria_guarantor_1, :nigeria_guarantor_2,
-            :nigerian_phone, :foreign_phone, :photo_path, :video_path, 1, 'Pending'
+            :nigerian_phone, :foreign_phone, :photo_path, :video_path, :password_hash, 1, 'Pending'
         )
     ");
 
@@ -125,6 +131,7 @@ try {
         ':foreign_phone'       => $data['foreign_phone'],
         ':photo_path'          => $photoPath,
         ':video_path'          => $videoPath,
+        ':password_hash'       => $passwordHash,
     ]);
 
     $id = (int)$pdo->lastInsertId();

@@ -59,6 +59,7 @@ function initSchema(PDO $pdo): void {
             foreign_phone TEXT NOT NULL,
             photo_path TEXT NOT NULL,
             video_path TEXT DEFAULT NULL,
+            password_hash TEXT DEFAULT NULL,
             consent_accepted INTEGER NOT NULL DEFAULT 1,
             status TEXT NOT NULL DEFAULT 'Pending' CHECK(status IN ('Pending', 'Approved', 'Rejected')),
             admin_notes TEXT DEFAULT NULL,

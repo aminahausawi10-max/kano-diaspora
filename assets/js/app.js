@@ -84,14 +84,19 @@ const unlockError = document.getElementById('unlockError');
 unlockForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   unlockError.style.display = 'none';
-  const regNo = document.getElementById('unlockRegInput').value.trim().toUpperCase();
-  if (!regNo) return;
+  const full_name = document.getElementById('unlockNameInput').value.trim();
+  const password = document.getElementById('unlockPassInput').value;
+  if (!full_name || !password) return;
 
   try {
-    const res = await fetch(`api/status.php?reg_number=${encodeURIComponent(regNo)}`);
+    const res = await fetch('api/login.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ full_name, password }),
+    });
     const data = await res.json();
     if (!res.ok || !data.success) {
-      throw new Error(data.message || 'Registration number not found.');
+      throw new Error(data.message || 'Invalid Full Name or Password.');
     }
     openPortal(data.member.reg_number);
   } catch (err) {
