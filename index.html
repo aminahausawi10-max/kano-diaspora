@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Kano State Diaspora Affairs | Kanodiaspora.gov.ng</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/clay.css" />
+</head>
+<body>
+
+  <!-- PWA Install Banner (shown when browser supports install) -->
+  <div id="installBanner" class="container" style="display:none; padding-top:14px;">
+    <div class="clay-card-sm" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:linear-gradient(145deg, #0f766e, #064e3b); color:#fff;">
+      <div>
+        <strong style="font-size:1rem;">Install Kano Diaspora App</strong>
+        <div style="font-size:0.85rem; opacity:0.9;">Install this app on your phone or computer for quick access &amp; offline support.</div>
+      </div>
+      <button type="button" id="btnInstallApp" class="clay-btn clay-btn-gold" style="padding:10px 18px;">Install App</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GATE VIEW: Shown first until user registers or unlocks
+       ========================================================= -->
+  <div id="authGateView">
+    <nav class="navbar">
+      <a href="#" class="brand">
+        <div class="brand-badge">KD</div>
+        <div>
+          <div style="font-weight:800; font-size:1rem; line-height:1.1;">Kano State Diaspora Affairs</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Kanodiaspora.gov.ng &bull; Official PWA</div>
+        </div>
+      </a>
+      <div class="nav-links">
+      </div>
+    </nav>
+
+    <section style="padding-top:20px;">
+      <div class="container">
+        <div class="clay-card" style="margin-bottom:24px; text-align:center;">
+          <span class="badge badge-approved" style="margin-bottom:10px;">Kano State Government</span>
+          <h1 style="font-size:1.9rem; font-weight:800; color:var(--primary-dark); margin-bottom:8px;">
+            Office of the Special Adviser to the Governor on Diaspora Affairs
+          </h1>
+          <p style="color:var(--text-muted); max-width:680px; margin:0 auto 18px;">
+            Complete your Diaspora Registration below to unlock the full Kano State Diaspora Portal, check your verification status, and access your official Diaspora ID Card.
+          </p>
+
+          <!-- Already Registered? Quick Unlock -->
+          <form id="unlockForm" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; max-width:520px; margin:0 auto;">
+            <input class="clay-input" type="text" id="unlockRegInput" placeholder="Already registered? Enter KANO-DIASPORA-000001" style="flex:1; min-width:220px;" required />
+            <button type="submit" class="clay-btn clay-btn-gold">Unlock Portal</button>
+          </form>
+          <div id="unlockError" style="display:none; color:var(--danger); font-size:0.88rem; margin-top:8px; font-weight:600;"></div>
+        </div>
+
+        <!-- Diaspora Registration Form -->
+        <div class="clay-card">
+          <h2 class="section-title" style="font-size:1.5rem;">New Diaspora Registration</h2>
+          <p class="section-subtitle" style="margin-bottom:20px;">Fill in all required details accurately. Your information is encrypted and stored securely.</p>
+
+          <form id="registrationForm" enctype="multipart/form-data">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="full_name">Full Name *</label>
+                <input class="clay-input" type="text" id="full_name" name="full_name" placeholder="e.g., Aminu Ibrahim Musa" required />
+              </div>
+              <div class="form-group">
+                <label for="nigerian_phone">Nigerian Phone Number *</label>
+                <input class="clay-input" type="tel" id="nigerian_phone" name="nigerian_phone" placeholder="+234 800 000 0000" required />
+              </div>
+              <div class="form-group">
+                <label for="foreign_phone">Foreign Phone Number *</label>
+                <input class="clay-input" type="tel" id="foreign_phone" name="foreign_phone" placeholder="+44 7700 900000" required />
+              </div>
+              <div class="form-group">
+                <label for="host_address">Address in Host Country *</label>
+                <input class="clay-input" type="text" id="host_address" name="host_address" placeholder="Street, City, Country" required />
+              </div>
+              <div class="form-group">
+                <label for="nigeria_address">Address in Nigeria *</label>
+                <input class="clay-input" type="text" id="nigeria_address" name="nigeria_address" placeholder="House No, Street, LGA, Kano State" required />
+              </div>
+              <div class="form-group">
+                <label for="host_guarantor_1">First Guarantor in Host Country *</label>
+                <input class="clay-input" type="text" id="host_guarantor_1" name="host_guarantor_1" placeholder="Full Name &amp; Phone Number" required />
+              </div>
+              <div class="form-group">
+                <label for="host_guarantor_2">Second Guarantor in Host Country *</label>
+                <input class="clay-input" type="text" id="host_guarantor_2" name="host_guarantor_2" placeholder="Full Name &amp; Phone Number" required />
+              </div>
+              <div class="form-group">
+                <label for="nigeria_guarantor_1">First Guarantor in Nigeria *</label>
+                <input class="clay-input" type="text" id="nigeria_guarantor_1" name="nigeria_guarantor_1" placeholder="Full Name &amp; Phone Number" required />
+              </div>
+              <div class="form-group">
+                <label for="nigeria_guarantor_2">Second Guarantor in Nigeria *</label>
+                <input class="clay-input" type="text" id="nigeria_guarantor_2" name="nigeria_guarantor_2" placeholder="Full Name &amp; Phone Number" required />
+              </div>
+            </div>
+
+            <!-- Photo & Video Upload -->
+            <div class="grid-2" style="margin-top:10px;">
+              <div class="media-box">
+                <label style="font-weight:800; display:block; margin-bottom:8px;">Passport-size Photograph * (Max 5MB)</label>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                  <button type="button" class="clay-btn clay-btn-primary" id="btnOpenPhotoCam" style="padding:9px 14px; font-size:0.85rem;">Take Photo (Camera)</button>
+                  <label class="clay-btn" style="padding:9px 14px; font-size:0.85rem; cursor:pointer;">
+                    Select from Gallery
+                    <input type="file" id="photoInput" name="photo" accept="image/*" style="display:none;" />
+                  </label>
+                </div>
+                <div id="photoCamContainer" style="display:none; margin-top:10px;">
+                  <video id="photoVideo" autoplay playsinline style="width:100%; border-radius:14px;"></video>
+                  <button type="button" class="clay-btn clay-btn-gold" id="btnCapturePhoto" style="margin-top:8px; width:100%;">Capture Photograph</button>
+                </div>
+                <img id="photoPreview" class="media-preview" alt="Photograph preview" />
+              </div>
+
+              <div class="media-box">
+                <label style="font-weight:800; display:block; margin-bottom:8px;">Introduction Video (Optional, Max 30MB)</label>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                  <button type="button" class="clay-btn clay-btn-primary" id="btnOpenVideoCam" style="padding:9px 14px; font-size:0.85rem;">Record Video (Camera)</button>
+                  <label class="clay-btn" style="padding:9px 14px; font-size:0.85rem; cursor:pointer;">
+                    Upload from Gallery
+                    <input type="file" id="videoInput" name="video" accept="video/*" style="display:none;" />
+                  </label>
+                </div>
+                <div id="videoCamContainer" style="display:none; margin-top:10px;">
+                  <video id="videoLive" autoplay muted playsinline style="width:100%; border-radius:14px;"></video>
+                  <div style="display:flex; gap:8px; margin-top:8px;">
+                    <button type="button" class="clay-btn clay-btn-gold" id="btnStartRec" style="flex:1;">Start Recording</button>
+                    <button type="button" class="clay-btn clay-btn-danger" id="btnStopRec" style="flex:1; display:none;">Stop Recording</button>
+                  </div>
+                </div>
+                <video id="videoPreview" class="media-preview" controls></video>
+              </div>
+            </div>
+
+            <!-- Data Privacy & Consent -->
+            <div style="margin:22px 0; padding:16px; border-radius:18px; background:var(--bg); box-shadow:var(--clay-inset); display:flex; gap:12px; align-items:flex-start;">
+              <input type="checkbox" id="consent" name="consent" value="1" required style="margin-top:4px; width:18px; height:18px;" />
+              <label for="consent" style="font-size:0.9rem; color:var(--text-muted); cursor:pointer;">
+                <strong>Data Privacy &amp; Consent:</strong> I hereby consent to the Kano State Government (Office of the Special Adviser on Diaspora Affairs) collecting, verifying, and securely storing my personal details, photograph, and optional video for official diaspora registration and identification purposes.
+              </label>
+            </div>
+
+            <button type="submit" id="submitBtn" class="clay-btn clay-btn-primary" style="width:100%; font-size:1.05rem; padding:16px;">
+              Register &amp; Open Portal
+            </button>
+          </form>
+
+          <div id="regErrorBox" style="display:none; margin-top:18px; padding:16px; border-radius:16px; background:#fee2e2; color:#991b1b; font-weight:600;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       PORTAL VIEW: Unlocked after registration or ID sign-in
+       ========================================================= -->
+  <div id="portalView" style="display:none;">
+    <nav class="navbar">
+      <a href="#home" class="brand">
+        <div class="brand-badge">KD</div>
+        <div>
+          <div style="font-weight:800; font-size:1rem; line-height:1.1;">Kano State Diaspora Affairs</div>
+          <div id="navRegBadge" style="font-size:0.75rem; color:var(--primary); font-weight:700;"></div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <button type="button" class="clay-btn nav-btn active" data-page="page-status" style="padding:8px 14px; font-size:0.84rem;">Status &amp; ID Card</button>
+        <button type="button" class="clay-btn nav-btn" data-page="page-about" style="padding:8px 14px; font-size:0.84rem;">About</button>
+        <button type="button" class="clay-btn nav-btn" data-page="page-mandate" style="padding:8px 14px; font-size:0.84rem;">Mandate</button>
+        <button type="button" class="clay-btn nav-btn" data-page="page-programs" style="padding:8px 14px; font-size:0.84rem;">Programs</button>
+        <button type="button" class="clay-btn nav-btn" data-page="page-news" style="padding:8px 14px; font-size:0.84rem;">News</button>
+        <button type="button" class="clay-btn nav-btn" data-page="page-contact" style="padding:8px 14px; font-size:0.84rem;">Contact</button>
+        <button type="button" id="btnSwitchAccount" class="clay-btn clay-btn-danger" style="padding:8px 14px; font-size:0.84rem;">Switch Account</button>
+      </div>
+    </nav>
+
+    <!-- Welcome Banner -->
+    <section id="home" style="padding-top:20px;">
+      <div class="container">
+        <div id="welcomeRegBanner" class="clay-card" style="margin-bottom:24px; background:linear-gradient(145deg, #dcfce7, #f0fdf4); color:#166534;">
+          <h2 style="margin-bottom:6px;">Welcome to the Kano State Diaspora Portal</h2>
+          <p>Your Registration Number: <strong id="portalRegNumber" style="font-family:monospace; font-size:1.1rem;"></strong></p>
+          <p style="font-size:0.9rem; margin-top:4px;">
+            <strong>Official Office Phone:</strong> +234 803 000 0000 &bull; <strong>Official WhatsApp:</strong> +234 803 000 0000
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Check Status & Diaspora ID Card -->
+    <section id="page-status" class="portal-page" style="padding-top:10px;">
+      <div class="container">
+        <h2 class="section-title">Your Registration Status &amp; Diaspora ID Card</h2>
+        <p class="section-subtitle">View your live verification status and print/save your official Diaspora ID Card once approved.</p>
+        <div class="clay-card">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+            <button type="button" id="btnRefreshStatus" class="clay-btn clay-btn-primary">Refresh Status</button>
+          </div>
+          <div id="statusResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About the Office -->
+    <section id="page-about" class="portal-page" style="display:none;">
+      <div class="container">
+        <h2 class="section-title">About the Office</h2>
+        <p class="section-subtitle">
+          Established under the Kano State Government, the Office of the Special Adviser to the Governor on Diaspora Affairs and Focal Point Officer serves as the official bridge between Kano indigenes abroad and the state administration.
+        </p>
+        <div class="grid-2">
+          <div class="clay-card">
+            <h3 style="color:var(--primary); margin-bottom:10px;">Our Vision</h3>
+            <p style="color:var(--text-muted);">To build a united, well-documented, and empowered Kano State Diaspora community that actively contributes to the socio-economic transformation of Kano State.</p>
+          </div>
+          <div class="clay-card">
+            <h3 style="color:var(--primary); margin-bottom:10px;">Our Mission</h3>
+            <p style="color:var(--text-muted);">To provide reliable consular liaison, diaspora welfare support, investment facilitation, and a verified digital identity for every Kano indigene living outside Nigeria.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Mandate -->
+    <section id="page-mandate" class="portal-page" style="display:none;">
+      <div class="container">
+        <h2 class="section-title">Our Mandate</h2>
+        <div class="grid-3">
+          <div class="clay-card-sm">
+            <h3 style="color:var(--primary-dark); margin-bottom:8px;">1. Diaspora Registry</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem;">Maintain a secure, verified database of Kano State citizens residing in host countries worldwide.</p>
+          </div>
+          <div class="clay-card-sm">
+            <h3 style="color:var(--primary-dark); margin-bottom:8px;">2. Welfare &amp; Protection</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem;">Coordinate with Nigerian missions and host-country guarantors to support indigenes in need.</p>
+          </div>
+          <div class="clay-card-sm">
+            <h3 style="color:var(--primary-dark); margin-bottom:8px;">3. Investment &amp; Skills</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem;">Channel diaspora remittances, expertise, and partnerships into Kano's key economic sectors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs and Initiatives -->
+    <section id="page-programs" class="portal-page" style="display:none;">
+      <div class="container">
+        <h2 class="section-title">Programs and Initiatives</h2>
+        <div class="grid-3">
+          <div class="clay-card">
+            <span class="badge badge-approved" style="margin-bottom:10px;">Identity</span>
+            <h3 style="margin-bottom:8px;">Diaspora ID Card</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem;">Official recognition and unique identification (<code>KANO-DIASPORA-XXXXXX</code>) for verified members.</p>
+          </div>
+          <div class="clay-card">
+            <span class="badge badge-pending" style="margin-bottom:10px;">Economy</span>
+            <h3 style="margin-bottom:8px;">Homecoming &amp; Investment</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem;">Annual Kano Diaspora Summit connecting investors with agriculture, tech, and infrastructure projects.</p>
+          </div>
+          <div class="clay-card">
+            <span class="badge badge-approved" style="margin-bottom:10px;">Education</span>
+            <h3 style="margin-bottom:8px;">Knowledge Transfer</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem;">Mentorship and academic exchange programs linking diaspora professionals with Kano youths.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News and Updates -->
+    <section id="page-news" class="portal-page" style="display:none;">
+      <div class="container">
+        <h2 class="section-title">News and Updates</h2>
+        <div class="grid-3">
+          <div class="clay-card-sm">
+            <span class="badge badge-approved" style="margin-bottom:8px;">Announcement</span>
+            <h3 style="font-size:1.05rem; margin-bottom:6px;">Launch of Kanodiaspora.gov.ng Portal</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Kano State indigenes abroad can now register online and receive their official Diaspora ID Card.</p>
+          </div>
+          <div class="clay-card-sm">
+            <span class="badge badge-pending" style="margin-bottom:8px;">Event</span>
+            <h3 style="font-size:1.05rem; margin-bottom:6px;">Kano Diaspora Investment Forum</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Engagement sessions on agro-processing, renewable energy, and healthcare partnerships.</p>
+          </div>
+          <div class="clay-card-sm">
+            <span class="badge badge-approved" style="margin-bottom:8px;">Advisory</span>
+            <h3 style="font-size:1.05rem; margin-bottom:6px;">24/7 Diaspora Welfare Desk</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Dedicated WhatsApp and telephone support for emergency consular and guarantor coordination.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us -->
+    <section id="page-contact" class="portal-page" style="display:none;">
+      <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="clay-card grid-2">
+          <div>
+            <h3 style="color:var(--primary-dark); margin-bottom:10px;">Office of the Special Adviser on Diaspora Affairs</h3>
+            <p style="color:var(--text-muted); margin-bottom:12px;">Government House, Kano State, Nigeria.</p>
+            <p><strong>Official Website:</strong> Kanodiaspora.gov.ng</p>
+            <p><strong>Official Phone:</strong> +234 803 000 0000</p>
+            <p><strong>Official WhatsApp:</strong> +234 803 000 0000</p>
+            <p><strong>Email:</strong> info@kanodiaspora.gov.ng</p>
+          </div>
+          <div class="clay-card-sm" style="display:flex; flex-direction:column; justify-content:center;">
+            <h4 style="margin-bottom:8px;">Need Assistance?</h4>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">
+              Reach out to our Focal Point Officer via WhatsApp or phone for registration verification inquiries.
+            </p>
+            <a href="https://wa.me/2348030000000" target="_blank" class="clay-btn clay-btn-primary">Chat on Official WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer style="text-align:center; padding:28px 20px; color:var(--text-muted); font-size:0.88rem;">
+    &copy; 2026 Kano State Government &mdash; Office of the Special Adviser on Diaspora Affairs (Kanodiaspora.gov.ng)
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
