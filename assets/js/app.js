@@ -7,26 +7,13 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// 2. PWA Install Prompt
+// 2. Mandatory PWA Installation Gate & Standalone Detection
 let deferredPrompt = null;
-const installBanner = document.getElementById('installBanner');
-const btnInstallApp = document.getElementById('btnInstallApp');
+const installGateView = document.getElementById('installGateView');
+const btnInstallGate = document.getElementById('btnInstallGate');
+const iosInstallHint = document.getElementById('iosInstallHint');
+const installStatusMsg = document.getElementById('installStatusMsg');
 
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  installBanner.style.display = 'block';
-});
-
-btnInstallApp.addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
-  deferredPrompt = null;
-  installBanner.style.display = 'none';
-});
-
-// 3. Gate / Portal View Management
 const authGateView = document.getElementById('authGateView');
 const portalView = document.getElementById('portalView');
 const portalRegNumber = document.getElementById('portalRegNumber');
@@ -34,6 +21,70 @@ const navRegBadge = document.getElementById('navRegBadge');
 const btnSwitchAccount = document.getElementById('btnSwitchAccount');
 const btnRefreshStatus = document.getElementById('btnRefreshStatus');
 const statusResult = document.getElementById('statusResult');
+
+function isAppInstalled() {
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true
+  );
+}
+
+function isIOS() {
+  return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+}
+
+function initAppGate() {
+  if (!isAppInstalled()) {
+    // Not installed: force Mandatory PWA Installation Screen
+    installGateView.style.display = 'flex';
+    authGateView.style.display = 'none';
+    portalView.style.display = 'none';
+
+    if (isIOS()) {
+      iosInstallHint.style.display = 'block';
+      btnInstallGate.style.display = 'none';
+    }
+    return;
+  }
+
+  // Installed: check if user already has a saved session
+  installGateView.style.display = 'none';
+  const savedReg = localStorage.getItem('kano_reg_number');
+  if (savedReg) {
+    openPortal(savedReg);
+  } else {
+    authGateView.style.display = 'block';
+    portalView.style.display = 'none';
+  }
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installStatusMsg.textContent = 'Ready to install on your device.';
+});
+
+btnInstallGate.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    if (choice.outcome === 'accepted') {
+      installStatusMsg.textContent = 'Installing app... Opening Kano Diaspora Office.';
+    }
+  } else if (isIOS()) {
+    iosInstallHint.style.display = 'block';
+  } else {
+    installStatusMsg.textContent = 'Use your browser menu (⋮ or ⊕) and select "Install App" or "Add to Home Screen".';
+  }
+});
+
+window.addEventListener('appinstalled', () => {
+  installGateView.style.display = 'none';
+  authGateView.style.display = 'block';
+});
+
+initAppGate();
 
 function showPortalPage(pageId) {
   document.querySelectorAll('.portal-page').forEach((sec) => {
@@ -70,12 +121,6 @@ btnSwitchAccount.addEventListener('click', () => {
   portalView.style.display = 'none';
   authGateView.style.display = 'block';
 });
-
-// Check if already registered on load
-const savedReg = localStorage.getItem('kano_reg_number');
-if (savedReg) {
-  openPortal(savedReg);
-}
 
 // 4. Already Registered? Quick Unlock
 const unlockForm = document.getElementById('unlockForm');

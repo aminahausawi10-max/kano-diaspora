@@ -15,21 +15,39 @@
 </head>
 <body>
 
-  <!-- PWA Install Banner (shown when browser supports install) -->
-  <div id="installBanner" class="container" style="display:none; padding-top:14px;">
-    <div class="clay-card-sm" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:linear-gradient(145deg, #0f766e, #064e3b); color:#fff;">
-      <div>
-        <strong style="font-size:1rem;">Install Kano Diaspora App</strong>
-        <div style="font-size:0.85rem; opacity:0.9;">Install this app on your phone or computer for quick access &amp; offline support.</div>
+  <!-- =========================================================
+       STEP 1: MANDATORY PWA INSTALLATION SCREEN (Browser Only)
+       ========================================================= -->
+  <div id="installGateView" style="display:none; min-height:100vh; align-items:center; justify-content:center; padding:24px; background:linear-gradient(135deg, #eaf0f6 0%, #d1fae5 100%);">
+    <div class="clay-card" style="max-width:480px; width:100%; text-align:center; padding:38px 28px;">
+      <img src="assets/img/icon.jpg" alt="Kano Diaspora Office" style="width:110px; height:110px; border-radius:26px; object-fit:cover; margin:0 auto 18px; display:block; box-shadow:var(--clay-shadow-sm);" />
+      <span class="badge badge-approved" style="margin-bottom:10px;">Kano State Government</span>
+      <h1 style="font-size:1.75rem; font-weight:800; color:var(--primary-dark); margin-bottom:10px;">Kano Diaspora Office</h1>
+      <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:24px;">
+        Install the official <strong>Kano State Diaspora Affairs</strong> app on your device to register, sign in, and access your Diaspora ID Card.
+      </p>
+
+      <button type="button" id="btnInstallGate" class="clay-btn clay-btn-primary" style="width:100%; font-size:1.05rem; padding:16px;">
+        INSTALL APP
+      </button>
+
+      <div id="iosInstallHint" style="display:none; margin-top:18px; padding:16px; border-radius:18px; background:var(--bg); box-shadow:var(--clay-inset); font-size:0.9rem; color:var(--text); text-align:left;">
+        <strong>Install on iPhone / iPad:</strong>
+        <ol style="margin:8px 0 0 18px; color:var(--text-muted);">
+          <li>Tap the <strong>Share</strong> button in Safari.</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+          <li>Open the <strong>Kano Diaspora</strong> app from your Home Screen.</li>
+        </ol>
       </div>
-      <button type="button" id="btnInstallApp" class="clay-btn clay-btn-gold" style="padding:10px 18px;">Install App</button>
+
+      <p id="installStatusMsg" style="margin-top:14px; font-size:0.84rem; color:var(--text-muted);"></p>
     </div>
   </div>
 
   <!-- =========================================================
-       GATE VIEW: Shown first until user registers or unlocks
+       STEP 2: REGISTRATION & SIGN-IN (Shown inside Installed App)
        ========================================================= -->
-  <div id="authGateView">
+  <div id="authGateView" style="display:none;">
     <nav class="navbar">
       <a href="#" class="brand">
         <div class="brand-badge">KD</div>
